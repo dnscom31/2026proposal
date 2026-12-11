@@ -6,12 +6,15 @@ from __future__ import annotations
 
 import json
 import streamlit as st
+from streamlit.components.v1 import html as preview_html
 
 from proposal_engine import ProposalEngine
 
-st.set_page_config(page_title="소개서 HTML 생성기", layout="wide")
+APP_TITLE = "2027 뉴고려병원 건강검진 소개서 생성기"
+DOWNLOAD_FILENAME = "2027_뉴고려병원_제안서.html"
 
-st.title("소개서 HTML 생성기")
+st.set_page_config(page_title=APP_TITLE, layout="wide")
+st.title(APP_TITLE)
 st.caption("기본정보/색상/연락처(Email 포함)만 지원합니다. 이미지 업로드/교체 기능 없음")
 
 engine = ProposalEngine(template_path="proposal_template.html")
@@ -79,11 +82,10 @@ if st.session_state.last_error:
 
 st.subheader("미리보기")
 if st.session_state.final_html:
-    st.components.v1.html(
+    preview_html(
         st.session_state.final_html,
         height=650,
         scrolling=True,
-        key="preview_iframe",
     )
 else:
     st.info("왼쪽에서 정보를 입력한 뒤, '견적서 생성하기'를 눌러 미리보기를 생성하세요.")
@@ -93,7 +95,7 @@ if st.session_state.final_html:
     st.download_button(
         label="최종 HTML 다운로드",
         data=st.session_state.final_html.encode("utf-8"),
-        file_name="2026_뉴고려병원_제안서.html",
+        file_name=DOWNLOAD_FILENAME,
         mime="text/html",
         key="download_html",
     )
@@ -101,7 +103,7 @@ else:
     st.download_button(
         label="최종 HTML 다운로드",
         data="".encode("utf-8"),
-        file_name="2026_뉴고려병원_제안서.html",
+        file_name=DOWNLOAD_FILENAME,
         mime="text/html",
         key="download_html_disabled",
         disabled=True,
